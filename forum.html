@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevExpert - Forum Q&A</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <!-- NAVBAR KONSISTEN -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Cari pertanyaan..." />
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="topics.html">Topik</a></li>
+          <li><a href="forum.html" class="active">Q&A Forum</a></li>
+          <li><a href="leaders.html">Pakar</a></li>
+          <li><a href="faq.html">Panduan & FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn btn-primary" onclick="openQuestionModal()">Tanya</button>
+          <button class="btn btn-outline" onclick="openAuthModal()">Masuk</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-layout">
+      <main>
+        <!-- FILTER TAB -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
+          <button class="btn btn-primary">Terbaru</button>
+          <button class="btn btn-outline" style="color: var(--text-main); border-color: transparent">Belum Terjawab</button>
+          <button class="btn btn-outline" style="color: var(--text-main); border-color: transparent">Verified Solution</button>
+        </div>
+
+        <!-- LIST THREAD PERTANYAAN -->
+        <div class="card thread-card">
+          <div class="vote-box">
+            <button class="vote-btn up"><i class="fa-solid fa-chevron-up"></i></button>
+            <span class="vote-count">15</span>
+            <button class="vote-btn down"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div class="thread-content">
+            <span class="badge badge-tag">Bisnis & Karir</span>
+            <h3 class="thread-title">Bagaimana menentukan rate harga layanan Jasa Freelance Web Development untuk klien luar negeri?</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem">Halo rekan-rekan, saya baru mau mencoba mengambil project di Upwork. Bagaimana perhitungan hourly rate yang ideal?</p>
+            <div class="thread-meta">
+              <span><img src="https://i.pravatar.cc/150?img=3" class="avatar" /> Maya Putri</span>
+              <span><i class="fa-regular fa-comment"></i> 7 Balasan</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3>Filter Lanjutan</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem">Filter pencarian berdasarkan status penyelesaian masalah dan kategori tertentu.</p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

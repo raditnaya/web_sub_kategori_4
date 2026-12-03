@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevExpert - Anggota & Pakar Komunitas</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <!-- NAVBAR KONSISTEN -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="topics.html">Topik</a></li>
+          <li><a href="forum.html">Q&A Forum</a></li>
+          <li><a href="leaders.html" class="active">Pakar</a></li>
+          <li><a href="faq.html">Panduan & FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn btn-primary" onclick="openQuestionModal()">Tanya</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="full-width-layout">
+      <h2>🏆 Papan Peringkat & Pakar Komunitas</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem">Anggota paling berkontribusi yang siap memberikan bantuan teknis berkualitas.</p>
+
+      <!-- GRID PAKAR -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem">
+        <div class="card" style="text-align: center">
+          <img src="https://i.pravatar.cc/150?img=12" class="avatar" style="width: 80px; height: 80px; margin-bottom: 0.75rem" />
+          <h3>Dr. Alex Budi</h3>
+          <span class="badge badge-verified">Expert Contributor</span>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.75rem 0">Cloud Architect & DevOps Consultant</p>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center">Tanyakan Langsung</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

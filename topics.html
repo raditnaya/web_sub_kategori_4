@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevExpert - Kategori & Topik</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <!-- NAVBAR KONSISTEN -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Cari topik..." />
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="topics.html" class="active">Topik</a></li>
+          <li><a href="forum.html">Q&A Forum</a></li>
+          <li><a href="leaders.html">Pakar</a></li>
+          <li><a href="faq.html">Panduan & FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn btn-primary" onclick="openQuestionModal()">Tanya</button>
+          <button class="btn btn-outline" onclick="openAuthModal()">Masuk</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="full-width-layout">
+      <h2>📂 Direktori Kategori & Bidang Keahlian</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem">Pilih topik sesuai spesialisasi Anda untuk menemukan diskusi relevan.</p>
+
+      <!-- GRID KATEGORI -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem">
+        <div class="card">
+          <i class="fa-solid fa-code" style="font-size: 2rem; color: var(--blue-accent); margin-bottom: 1rem"></i>
+          <h3>Teknologi & Coding</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0.5rem 0">Web Dev, Mobile Apps, Cloud, AI & Machine Learning.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem">
+            <span style="font-size: 0.85rem; color: var(--text-muted)">14,230 Thread</span>
+            <button class="btn btn-outline btn-follow" style="color: var(--navy-primary); border-color: var(--border-color)">Ikuti</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-pen-nib" style="font-size: 2rem; color: var(--mint-accent); margin-bottom: 1rem"></i>
+          <h3>Desain UI/UX</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0.5rem 0">Figma, Design System, User Research, Prototyping.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem">
+            <span style="font-size: 0.85rem; color: var(--text-muted)">8,110 Thread</span>
+            <button class="btn btn-outline btn-follow" style="color: var(--navy-primary); border-color: var(--border-color)">Ikuti</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

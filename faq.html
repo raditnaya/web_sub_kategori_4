@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevExpert - FAQ & Panduan</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <!-- NAVBAR KONSISTEN -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="topics.html">Topik</a></li>
+          <li><a href="forum.html">Q&A Forum</a></li>
+          <li><a href="leaders.html">Pakar</a></li>
+          <li><a href="faq.html" class="active">Panduan & FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn btn-primary" onclick="openQuestionModal()">Tanya</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="full-width-layout">
+      <h2>❓ Panduan Komunitas & Pertanyaan Sering Diajukan (FAQ)</h2>
+
+      <div class="card faq-item" style="cursor: pointer; margin-top: 1.5rem">
+        <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center">
+          <h4>Bagaimana cara mendapatkan status "Verified Answer"?</h4>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 0.75rem">
+          Jawaban terverifikasi diberikan apabila pembuat pertanyaan menandai jawaban Anda sebagai solusi terbaik yang menyelesaikan masalah mereka.
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
