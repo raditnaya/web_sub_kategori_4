@@ -22,13 +22,7 @@
 }
 
 body {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-light);
   color: var(--text-main);
   line-height: 1.6;
@@ -126,6 +120,19 @@ a {
 .nav-actions {
   display: flex;
   gap: 0.75rem;
+  align-items: center;
+}
+
+.user-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #334155;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .btn {
@@ -170,7 +177,7 @@ a {
 }
 
 /* ==========================================================================
-   LAYOUT LAYOUT & GRID GENERAL
+   LAYOUT GENERAL & KARTU THREAD (VOTE BOX DIHILANGKAN)
    ========================================================================== */
 .main-layout {
   max-width: 1200px;
@@ -187,14 +194,13 @@ a {
   padding: 0 1.5rem;
 }
 
-/* CARDS & UI ELEMENTS */
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 0.75rem;
   padding: 1.5rem;
   margin-bottom: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
 .badge {
@@ -214,12 +220,6 @@ a {
   color: var(--mint-accent);
 }
 
-.badge-warning {
-  background-color: #fef3c7;
-  color: #d97706;
-}
-
-/* HERO SECTION */
 .hero {
   background: linear-gradient(135deg, var(--navy-dark), var(--navy-primary));
   color: #ffffff;
@@ -255,71 +255,189 @@ a {
   font-size: 1rem;
 }
 
-/* THREAD CARD */
+/* KARTU THREAD BERSIH TANPA AREA VOTE */
 .thread-card {
   display: flex;
-  gap: 1.25rem;
-}
-
-.vote-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  background-color: var(--bg-light);
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  min-width: 50px;
-  height: fit-content;
-}
-
-.vote-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--text-muted);
-  font-size: 1.1rem;
-}
-
-.vote-btn:hover {
-  color: var(--blue-accent);
-}
-
-.vote-count {
-  font-weight: 700;
-  font-size: 0.95rem;
+  gap: 1rem;
 }
 
 .thread-content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .thread-title {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--navy-primary);
   margin-bottom: 0.4rem;
+  cursor: pointer;
 }
 
-.thread-meta {
+.thread-title:hover {
+  color: var(--blue-accent);
+}
+
+/* META DATA SEJAJAR DI BAGIAN BAWAH KARTU */
+.thread-meta-row {
   display: flex;
-  gap: 1rem;
   align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-color);
   font-size: 0.85rem;
   color: var(--text-muted);
-  margin-top: 0.75rem;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .avatar {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   object-fit: cover;
 }
 
 /* ==========================================================================
-   RESPONSIF
+   TOAST, MODAL & CHAT SYSTEM
    ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background-color: var(--navy-primary);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 4px solid var(--blue-accent);
+  animation: slideIn 0.3s ease, fadeOut 0.5s 2.5s forwards;
+}
+
+.toast.success { border-left-color: var(--mint-accent); }
+.toast.info { border-left-color: var(--blue-accent); }
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 580px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.chat-messages {
+  height: 250px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+  background: var(--bg-light);
+}
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.chat-bubble.sent {
+  align-self: flex-end;
+  background-color: var(--blue-accent);
+  color: #ffffff;
+}
+
+.chat-bubble.received {
+  align-self: flex-start;
+  background-color: #e2e8f0;
+  color: var(--navy-primary);
+}
+
+.chat-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input-group input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.btn-follow.following {
+  background-color: var(--mint-light) !important;
+  color: var(--mint-accent) !important;
+  border-color: var(--mint-accent) !important;
+}
+
 @media (max-width: 900px) {
   .main-layout {
     grid-template-columns: 1fr;
@@ -327,9 +445,7 @@ a {
 }
 
 @media (max-width: 768px) {
-  .nav-links,
-  .search-bar,
-  .nav-actions {
+  .nav-links, .search-bar, .nav-actions {
     display: none;
   }
   .hamburger {

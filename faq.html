@@ -1,44 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevExpert - FAQ & Panduan</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  </head>
-  <body>
-    <!-- NAVBAR KONSISTEN -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
-        <ul class="nav-links">
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="topics.html">Topik</a></li>
-          <li><a href="forum.html">Q&A Forum</a></li>
-          <li><a href="leaders.html">Pakar</a></li>
-          <li><a href="faq.html" class="active">Panduan & FAQ</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button class="btn btn-primary" onclick="openQuestionModal()">Tanya</button>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevExpert - FAQ & Panduan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR KONSISTEN -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="topics.html">Topik</a></li>
+        <li><a href="forum.html">Q&A Forum</a></li>
+        <li><a href="leaders.html">Pakar</a></li>
+        <li><a href="faq.html" class="active">Panduan & FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="openQuestionModal()"><i class="fa-solid fa-plus"></i> Tanya</button>
+        <button class="btn btn-outline" onclick="openAuthModal()">Masuk</button>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <div class="full-width-layout">
-      <h2>❓ Panduan Komunitas & Pertanyaan Sering Diajukan (FAQ)</h2>
+  <div class="full-width-layout">
+    <h2>❓ Panduan Komunitas & FAQ</h2>
 
-      <div class="card faq-item" style="cursor: pointer; margin-top: 1.5rem">
-        <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center">
-          <h4>Bagaimana cara mendapatkan status "Verified Answer"?</h4>
-          <i class="fa-solid fa-chevron-down"></i>
-        </div>
-        <div class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 0.75rem">
-          Jawaban terverifikasi diberikan apabila pembuat pertanyaan menandai jawaban Anda sebagai solusi terbaik yang menyelesaikan masalah mereka.
-        </div>
+    <div class="card faq-item" style="cursor: pointer; margin-top: 1.5rem;">
+      <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center;">
+        <h4>Bagaimana cara mendapatkan status "Verified Answer"?</h4>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+        Jawaban terverifikasi diberikan apabila pembuat pertanyaan menandai jawaban Anda sebagai solusi terbaik yang menyelesaikan masalah mereka.
       </div>
     </div>
 
-    <script src="js/main.js"></script>
-  </body>
+    <div class="card faq-item" style="cursor: pointer;">
+      <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center;">
+        <h4>Bagaimana cara mendapatkan poin reputasi?</h4>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer" style="display: none; margin-top: 1rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+        Poin reputasi diperoleh setiap kali pertanyaan atau jawaban Anda memberikan kontribusi positif dalam diskusi.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TANYA & AUTH -->
+  <div class="modal-overlay" id="questionModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square"></i> Ajukan Pertanyaan Baru</h3>
+        <button class="modal-close" onclick="closeQuestionModal()">&times;</button>
+      </div>
+      <form onsubmit="submitNewQuestion(event)">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Judul Pertanyaan</label>
+          <input type="text" id="qTitle" placeholder="Judul..." required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Kategori</label>
+          <select id="qCategory" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+            <option value="Teknologi & Coding">Teknologi & Coding</option>
+            <option value="Desain UI/UX">Desain UI/UX</option>
+            <option value="Bisnis & Karir">Bisnis & Karir</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Detail Pertanyaan</label>
+          <textarea id="qContent" rows="4" placeholder="Jelaskan..." required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Kirim Pertanyaan</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-right-to-bracket"></i> Masuk ke DevExpert</h3>
+        <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Email / Username</label>
+          <input type="email" id="loginEmail" placeholder="nama@email.com" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Kata Sandi</label>
+          <input type="password" placeholder="••••••••" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Masuk Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
 </html>

@@ -1,101 +1,160 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevExpert - Beranda & Feed Utama</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  </head>
-  <body>
-    <!-- NAVBAR KONSISTEN -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" placeholder="Cari pertanyaan atau topik..." />
-        </div>
-        <ul class="nav-links">
-          <li><a href="index.html" class="active">Beranda</a></li>
-          <li><a href="topics.html">Topik</a></li>
-          <li><a href="forum.html">Q&A Forum</a></li>
-          <li><a href="leaders.html">Pakar</a></li>
-          <li><a href="faq.html">Panduan & FAQ</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button class="btn btn-primary" onclick="openQuestionModal()"><i class="fa-solid fa-plus"></i> Tanya</button>
-          <button class="btn btn-outline" onclick="openAuthModal()">Masuk</button>
-        </div>
-        <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevExpert - Beranda & Feed Utama</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR KONSISTEN -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="global-search-input" placeholder="Cari pertanyaan atau topik...">
       </div>
-    </nav>
-
-    <!-- KONTEN UTAMA -->
-    <div class="main-layout">
-      <main>
-        <!-- HERO SECTION -->
-        <section class="hero">
-          <h1>Temukan Jawaban Terpercaya & Bagikan Keahlian Anda</h1>
-          <p>Komunitas Q&A profesional terdepan untuk developer, desainer, dan praktisi IT Indonesia.</p>
-          <div class="hero-search">
-            <input type="text" placeholder="Cari jawaban atau ajukan pertanyaan..." />
-            <button class="btn btn-primary" onclick="openQuestionModal()">Ajukan Pertanyaan Baru</button>
-          </div>
-        </section>
-
-        <!-- STATISTIK KOMUNITAS -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem">
-          <div class="card" style="text-align: center">
-            <h3 style="font-size: 1.8rem; color: var(--blue-accent)">45,210</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem">Total Pertanyaan</p>
-          </div>
-          <div class="card" style="text-align: center">
-            <h3 style="font-size: 1.8rem; color: var(--mint-accent)">38,900</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem">Jawaban Terverifikasi</p>
-          </div>
-          <div class="card" style="text-align: center">
-            <h3 style="font-size: 1.8rem; color: var(--navy-primary)">12,450</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem">Anggota Aktif</p>
-          </div>
-        </div>
-
-        <!-- TRENDING FEED -->
-        <h2 style="margin-bottom: 1rem">🔥 Diskusi Populer Hari Ini</h2>
-
-        <div class="card thread-card">
-          <div class="vote-box">
-            <button class="vote-btn up"><i class="fa-solid fa-chevron-up"></i></button>
-            <span class="vote-count">42</span>
-            <button class="vote-btn down"><i class="fa-solid fa-chevron-down"></i></button>
-          </div>
-          <div class="thread-content">
-            <span class="badge badge-tag">Teknologi & Coding</span>
-            <span class="badge badge-verified"><i class="fa-solid fa-check"></i> Verified Answer</span>
-            <h3 class="thread-title"><a href="forum.html">Bagaimana cara mengoptimalkan state management pada React 18 dengan Context API?</a></h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem">Saya mengalami kendala re-render berlebihan saat mengoper state global ke komponen anak yang berada di kedalaman bertingkat...</p>
-            <div class="thread-meta">
-              <span><img src="https://i.pravatar.cc/150?img=11" class="avatar" /> Rian Ardianto</span>
-              <span><i class="fa-regular fa-comment"></i> 18 Balasan</span>
-              <span><i class="fa-regular fa-clock"></i> 2 jam yang lalu</span>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <!-- SIDEBAR -->
-      <aside>
-        <div class="card">
-          <h3>📌 Topik Terpopuler Minggu Ini</h3>
-          <ul style="list-style: none; margin-top: 1rem; font-size: 0.9rem">
-            <li style="margin-bottom: 0.5rem"><a href="#">#NextJS14</a> (142 thread)</li>
-            <li style="margin-bottom: 0.5rem"><a href="#">#UIUXDesign</a> (98 thread)</li>
-            <li style="margin-bottom: 0.5rem"><a href="#">#DevOpsCareer</a> (76 thread)</li>
-          </ul>
-        </div>
-      </aside>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="topics.html">Topik</a></li>
+        <li><a href="forum.html">Q&A Forum</a></li>
+        <li><a href="leaders.html">Pakar</a></li>
+        <li><a href="faq.html">Panduan & FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="openQuestionModal()"><i class="fa-solid fa-plus"></i> Tanya</button>
+        <button class="btn btn-outline" onclick="openAuthModal()">Masuk</button>
+      </div>
+      <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
     </div>
+  </nav>
 
-    <script src="js/main.js"></script>
-  </body>
+  <!-- KONTEN UTAMA -->
+  <div class="main-layout">
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <h1>Temukan Jawaban Terpercaya & Bagikan Keahlian Anda</h1>
+        <p>Komunitas Q&A profesional terdepan untuk developer, desainer, dan praktisi IT Indonesia.</p>
+        <div class="hero-search">
+          <input type="text" class="global-search-input" placeholder="Cari jawaban atau ajukan pertanyaan...">
+          <button class="btn btn-primary" onclick="openQuestionModal()">Ajukan Pertanyaan Baru</button>
+        </div>
+      </section>
+
+      <!-- STATISTIK KOMUNITAS -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+        <div class="card" style="text-align: center;">
+          <h3 style="font-size: 1.8rem; color: var(--blue-accent);">45,210</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Total Pertanyaan</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <h3 style="font-size: 1.8rem; color: var(--mint-accent);">38,900</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Jawaban Terverifikasi</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <h3 style="font-size: 1.8rem; color: var(--navy-primary);">12,450</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Anggota Aktif</p>
+        </div>
+      </div>
+
+      <!-- FEED PERTANYAAN DINAMIS -->
+      <h2 style="margin-bottom: 1rem;">🔥 Diskusi Terbaru & Populer</h2>
+      <div id="threadListContainer"></div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="card">
+        <h3>📌 Topik Terpopuler Minggu Ini</h3>
+        <ul style="list-style: none; margin-top: 1rem; font-size: 0.9rem;">
+          <li style="margin-bottom: 0.5rem;"><a href="topics.html">#NextJS14</a> (142 thread)</li>
+          <li style="margin-bottom: 0.5rem;"><a href="topics.html">#UIUXDesign</a> (98 thread)</li>
+          <li style="margin-bottom: 0.5rem;"><a href="topics.html">#DevOpsCareer</a> (76 thread)</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL DETAIL PERTANYAAN & BALASAN -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="badge badge-tag" id="detailCategory">Kategori</span>
+        <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+      </div>
+      <h3 id="detailTitle" style="margin-bottom: 0.5rem; color: var(--navy-primary);">Judul Pertanyaan</h3>
+      <p id="detailContent" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;"></p>
+      <div style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+        <img src="" id="detailAvatar" class="avatar">
+        <strong id="detailAuthor" style="color: var(--navy-primary);"></strong>
+        <span>•</span>
+        <span id="detailTime"></span>
+      </div>
+
+      <h4>💬 Balasan Diskusi</h4>
+      <div id="detailRepliesList" style="margin-top: 0.75rem; margin-bottom: 1rem;"></div>
+
+      <form onsubmit="submitReply(event)" style="display: flex; gap: 0.5rem;">
+        <input type="text" id="replyInput" placeholder="Tulis balasan Anda..." required style="flex: 1; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Balas</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TANYA PERTANYAAN -->
+  <div class="modal-overlay" id="questionModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square"></i> Ajukan Pertanyaan Baru</h3>
+        <button class="modal-close" onclick="closeQuestionModal()">&times;</button>
+      </div>
+      <form onsubmit="submitNewQuestion(event)">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Judul Pertanyaan</label>
+          <input type="text" id="qTitle" placeholder="Misal: Cara konsumsi API di React" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Kategori</label>
+          <select id="qCategory" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+            <option value="Teknologi & Coding">Teknologi & Coding</option>
+            <option value="Desain UI/UX">Desain UI/UX</option>
+            <option value="Bisnis & Karir">Bisnis & Karir</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Detail Pertanyaan</label>
+          <textarea id="qContent" rows="4" placeholder="Jelaskan kendala Anda..." required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Kirim Pertanyaan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL MASUK / LOGIN -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-right-to-bracket"></i> Masuk ke DevExpert</h3>
+        <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Email / Username</label>
+          <input type="email" id="loginEmail" placeholder="nama@email.com" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Kata Sandi</label>
+          <input type="password" placeholder="••••••••" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Masuk Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
 </html>

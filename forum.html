@@ -1,71 +1,132 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevExpert - Forum Q&A</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  </head>
-  <body>
-    <!-- NAVBAR KONSISTEN -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" placeholder="Cari pertanyaan..." />
-        </div>
-        <ul class="nav-links">
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="topics.html">Topik</a></li>
-          <li><a href="forum.html" class="active">Q&A Forum</a></li>
-          <li><a href="leaders.html">Pakar</a></li>
-          <li><a href="faq.html">Panduan & FAQ</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button class="btn btn-primary" onclick="openQuestionModal()">Tanya</button>
-          <button class="btn btn-outline" onclick="openAuthModal()">Masuk</button>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevExpert - Forum Q&A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR KONSISTEN -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo"><i class="fa-solid fa-code"></i> Dev<span>Expert</span></a>
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="global-search-input" placeholder="Cari pertanyaan...">
       </div>
-    </nav>
-
-    <div class="main-layout">
-      <main>
-        <!-- FILTER TAB -->
-        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
-          <button class="btn btn-primary">Terbaru</button>
-          <button class="btn btn-outline" style="color: var(--text-main); border-color: transparent">Belum Terjawab</button>
-          <button class="btn btn-outline" style="color: var(--text-main); border-color: transparent">Verified Solution</button>
-        </div>
-
-        <!-- LIST THREAD PERTANYAAN -->
-        <div class="card thread-card">
-          <div class="vote-box">
-            <button class="vote-btn up"><i class="fa-solid fa-chevron-up"></i></button>
-            <span class="vote-count">15</span>
-            <button class="vote-btn down"><i class="fa-solid fa-chevron-down"></i></button>
-          </div>
-          <div class="thread-content">
-            <span class="badge badge-tag">Bisnis & Karir</span>
-            <h3 class="thread-title">Bagaimana menentukan rate harga layanan Jasa Freelance Web Development untuk klien luar negeri?</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem">Halo rekan-rekan, saya baru mau mencoba mengambil project di Upwork. Bagaimana perhitungan hourly rate yang ideal?</p>
-            <div class="thread-meta">
-              <span><img src="https://i.pravatar.cc/150?img=3" class="avatar" /> Maya Putri</span>
-              <span><i class="fa-regular fa-comment"></i> 7 Balasan</span>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <aside>
-        <div class="card">
-          <h3>Filter Lanjutan</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem">Filter pencarian berdasarkan status penyelesaian masalah dan kategori tertentu.</p>
-        </div>
-      </aside>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="topics.html">Topik</a></li>
+        <li><a href="forum.html" class="active">Q&A Forum</a></li>
+        <li><a href="leaders.html">Pakar</a></li>
+        <li><a href="faq.html">Panduan & FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="openQuestionModal()"><i class="fa-solid fa-plus"></i> Tanya</button>
+        <button class="btn btn-outline" onclick="openAuthModal()">Masuk</button>
+      </div>
     </div>
+  </nav>
 
-    <script src="js/main.js"></script>
-  </body>
+  <div class="main-layout">
+    <main>
+      <!-- TAB FILTER THREAD PERTANYAAN -->
+      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+        <button class="btn btn-primary filter-tab-btn" data-filter="all">Terbaru</button>
+        <button class="btn btn-outline filter-tab-btn" data-filter="unanswered" style="color: var(--text-main); border-color: transparent;">Belum Terjawab</button>
+        <button class="btn btn-outline filter-tab-btn" data-filter="verified" style="color: var(--text-main); border-color: transparent;">Verified Solution</button>
+      </div>
+
+      <!-- CONTAINER DAFTAR PERTANYAAN -->
+      <div id="threadListContainer"></div>
+    </main>
+
+    <aside>
+      <div class="card">
+        <h3>Filter Lanjutan</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Gunakan tab filter di samping untuk memilih daftar diskusi berdasarkan status masalah.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL DETAIL PERTANYAAN & BALASAN -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="badge badge-tag" id="detailCategory">Kategori</span>
+        <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+      </div>
+      <h3 id="detailTitle" style="margin-bottom: 0.5rem; color: var(--navy-primary);">Judul Pertanyaan</h3>
+      <p id="detailContent" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;"></p>
+      <div style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+        <img src="" id="detailAvatar" class="avatar">
+        <strong id="detailAuthor" style="color: var(--navy-primary);"></strong>
+        <span>•</span>
+        <span id="detailTime"></span>
+      </div>
+
+      <h4>💬 Balasan Diskusi</h4>
+      <div id="detailRepliesList" style="margin-top: 0.75rem; margin-bottom: 1rem;"></div>
+
+      <form onsubmit="submitReply(event)" style="display: flex; gap: 0.5rem;">
+        <input type="text" id="replyInput" placeholder="Tulis balasan Anda..." required style="flex: 1; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Balas</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TANYA & AUTH -->
+  <div class="modal-overlay" id="questionModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square"></i> Ajukan Pertanyaan Baru</h3>
+        <button class="modal-close" onclick="closeQuestionModal()">&times;</button>
+      </div>
+      <form onsubmit="submitNewQuestion(event)">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Judul Pertanyaan</label>
+          <input type="text" id="qTitle" placeholder="Judul..." required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Kategori</label>
+          <select id="qCategory" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+            <option value="Teknologi & Coding">Teknologi & Coding</option>
+            <option value="Desain UI/UX">Desain UI/UX</option>
+            <option value="Bisnis & Karir">Bisnis & Karir</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Detail Pertanyaan</label>
+          <textarea id="qContent" rows="4" placeholder="Jelaskan..." required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Kirim Pertanyaan</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-right-to-bracket"></i> Masuk ke DevExpert</h3>
+        <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Email / Username</label>
+          <input type="email" id="loginEmail" placeholder="nama@email.com" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Kata Sandi</label>
+          <input type="password" placeholder="••••••••" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Masuk Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
 </html>
